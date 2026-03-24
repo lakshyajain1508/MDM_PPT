@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Results &amp; Analysis</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        p {
+            margin: 0;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        .pattern-grid {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ea580c;
+            border-radius: 50%;
+        }
+        
+        /* Metric Card Styling */
+        .metric-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid #f3f4f6;
+            height: 100%;
+            position: relative;
+        }
+        
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .highlight-bar {
+            height: 4px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Status Badge */
+        .result-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+        .badge-green { background-color: #ecfdf5; color: #047857; } 
+        .badge-blue { background-color: #eff6ff; color: #1d4ed8; }
+        .badge-orange { background-color: #fff7ed; color: #c2410c; }
+        .badge-purple { background-color: #f5f3ff; color: #6d28d9; }
+        .badge-gray { background-color: #f3f4f6; color: #374151; }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container shadow-2xl">
+<!-- Top Accent Bar -->
+<div class="w-full h-2 bg-orange-600"></div>
+<!-- Header -->
+<div class="px-16 pt-10 pb-4 relative z-10">
+<div class="flex items-center space-x-4 mb-2">
+<div class="h-1 w-12 bg-gray-400"></div>
+<p class="text-sm font-bold text-gray-500 tracking-widest uppercase">Performance Metrics</p>
+</div>
+<h1 class="text-5xl font-extrabold text-gray-900 tracking-tight">Results &amp; Analysis</h1>
+<!-- Pattern -->
+<div class="pattern-grid">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 px-16 pb-12 flex flex-col relative z-10">
+<!-- Intro Text -->
+<div class="mb-6 max-w-5xl">
+<p class="text-gray-600 text-lg leading-relaxed">
+                    The fabricated Adrift Planter prototype was evaluated against initial design objectives. The results indicate high fidelity to the digital model with significant improvements in material efficiency and surface aesthetics.
+                </p>
+</div>
+<!-- Grid Layout 2x3 -->
+<div class="flex-1 grid grid-cols-3 grid-rows-2 gap-6">
+<!-- Card 1: Surface Finish -->
+<div class="metric-card p-5">
+<div class="highlight-bar bg-orange-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="icon-box bg-orange-50 text-orange-600">
+<i class="fas fa-gem"></i>
+</div>
+<span class="result-badge badge-orange">Excellent</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-800 mb-1">Surface Finish</h3>
+<div class="mb-2 text-orange-600 stat-value">Smooth</div>
+<p class="text-sm text-gray-500 leading-snug">
+                            Matte PLA successfully hides layer lines. No stringing or scarring on overhangs.
+                        </p>
+</div>
+</div>
+<!-- Card 2: Structural Strength -->
+<div class="metric-card p-5">
+<div class="highlight-bar bg-gray-600"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="icon-box bg-gray-100 text-gray-700">
+<i class="fas fa-shield-alt"></i>
+</div>
+<span class="result-badge badge-gray">Robust</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-800 mb-1">Structural Strength</h3>
+<div class="mb-2 text-gray-700 stat-value">High</div>
+<p class="text-sm text-gray-500 leading-snug">
+                            15% adaptive cubic infill ensures durability while maintaining a lightweight profile (~180g).
+                        </p>
+</div>
+</div>
+<!-- Card 3: Accurate Dimensions -->
+<div class="metric-card p-5">
+<div class="highlight-bar bg-blue-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="icon-box bg-blue-50 text-blue-600">
+<i class="fas fa-ruler-combined"></i>
+</div>
+<span class="result-badge badge-blue">Precise</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-800 mb-1">Dimensional Accuracy</h3>
+<div class="mb-2 text-blue-600 stat-value">±0.1 mm</div>
+<p class="text-sm text-gray-500 leading-snug">
+                            High fidelity to CAD model. Drip tray fits perfectly without post-print sanding.
+                        </p>
+</div>
+</div>
+<!-- Card 4: Optimized Material Usage -->
+<div class="metric-card p-5">
+<div class="highlight-bar bg-green-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="icon-box bg-green-50 text-green-600">
+<i class="fas fa-leaf"></i>
+</div>
+<span class="result-badge badge-green">Efficient</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-800 mb-1">Material Usage</h3>
+<div class="mb-2 text-green-600 stat-value">-20% Waste</div>
+<p class="text-sm text-gray-500 leading-snug">
+                            Support-free design strategy significantly reduced filament consumption and print time.
+                        </p>
+</div>
+</div>
+<!-- Card 5: Adaptive Layers -->
+<div class="metric-card p-5">
+<div class="highlight-bar bg-purple-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="icon-box bg-purple-50 text-purple-600">
+<i class="fas fa-layer-group"></i>
+</div>
+<span class="result-badge badge-purple">Dynamic</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-800 mb-1">Adaptive Layers</h3>
+<div class="mb-2 text-purple-600 stat-value">Variable</div>
+<p class="text-sm text-gray-500 leading-snug">
+                            Layer heights automatically adjusted (0.08mm - 0.2mm) to smooth out complex curves.
+                        </p>
+</div>
+</div>
+<!-- Card 6: Dual-Color Precision -->
+<div class="metric-card p-5">
+<div class="highlight-bar bg-pink-500"></div>
+<div class="flex justify-between items-start mb-2">
+<div class="icon-box bg-pink-50 text-pink-600">
+<i class="fas fa-swatchbook"></i>
+</div>
+<span class="result-badge badge-orange">Clean</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-gray-800 mb-1">Dual-Color Precision</h3>
+<div class="mb-2 text-pink-600 stat-value">Sharp</div>
+<p class="text-sm text-gray-500 leading-snug">
+                            Crisp transition between black base and orange pattern with zero color bleeding.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 w-full px-16 py-6 flex justify-between items-center border-t border-gray-100 bg-white">
+<p class="text-xs text-gray-400 font-medium">Department of Computer Science Engineering (MDM)</p>
+<div class="flex items-center space-x-2">
+<span class="text-orange-500 font-bold">10</span>
+<span class="text-gray-300">/</span>
+<span class="text-gray-400 text-sm">12</span>
+</div>
+</div>
+</div>
+</body>
+</html>

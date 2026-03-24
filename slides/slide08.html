@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Design &amp; Structural Features</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        .pattern-grid {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ea580c;
+            border-radius: 50%;
+        }
+        
+        /* Feature List Styling */
+        .feature-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 24px;
+            padding: 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        .feature-item:hover {
+            background-color: #fff7ed;
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #ea580c;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 20px;
+            box-shadow: 0 4px 6px -1px rgba(234, 88, 12, 0.3);
+        }
+
+        /* Blueprint/Technical Drawing Container */
+        .blueprint-container {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(#e2e8f0 1px, transparent 1px),
+                linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* CSS Shapes for Technical Drawing */
+        .planter-shape {
+            width: 160px;
+            height: 140px;
+            border: 3px solid #334155;
+            border-radius: 0 0 16px 16px;
+            background-color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            /* Trapezoid effect clip path not used to keep borders simple, using standard box for schematic */
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+        
+        .dimension-line {
+            position: absolute;
+            background-color: #ef4444; /* Red for dimensions */
+        }
+        .dimension-text {
+            color: #ef4444;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            background-color: #f8fafc;
+            padding: 2px 4px;
+        }
+
+        /* Dimension Line Vertical */
+        .dim-v {
+            width: 1px;
+            height: 100%;
+            right: -20px;
+            top: 0;
+            border-left: 1px dashed #ef4444;
+        }
+        /* Dimension Line Horizontal */
+        .dim-h {
+            height: 1px;
+            width: 100%;
+            bottom: -20px;
+            left: 0;
+            border-top: 1px dashed #ef4444;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container shadow-2xl">
+<!-- Top Accent Bar -->
+<div class="w-full h-2 bg-orange-600"></div>
+<!-- Header -->
+<div class="px-16 pt-10 pb-4 relative z-10">
+<div class="flex items-center space-x-4 mb-2">
+<div class="h-1 w-12 bg-gray-400"></div>
+<p class="text-sm font-bold text-gray-500 tracking-widest uppercase">Engineering Specifications</p>
+</div>
+<h1 class="text-5xl font-extrabold text-gray-900 tracking-tight">Design &amp; Structural Features</h1>
+<!-- Pattern -->
+<div class="pattern-grid">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+</div>
+<!-- Main Content: Split Layout -->
+<div class="flex-1 px-16 pb-12 grid grid-cols-2 gap-12 relative z-10">
+<!-- Left Column: Feature Descriptions -->
+<div class="flex flex-col justify-center pr-4">
+<h3 class="text-2xl font-bold text-gray-800 mb-8 border-b-2 border-orange-100 pb-2 inline-block w-full">Core Design Elements</h3>
+<!-- Feature 1 -->
+<div class="feature-item">
+<div class="feature-icon">
+<i class="fas fa-fingerprint text-2xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800 mb-1">Organic Drift Pattern</h4>
+<p class="text-sm text-gray-600 leading-relaxed">
+                            Algorithmic surface texture inspired by natural drift movements. Provides enhanced grip and unique light diffusion.
+                        </p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="feature-item">
+<div class="feature-icon">
+<i class="fas fa-tint text-2xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800 mb-1">Integrated Drainage System</h4>
+<p class="text-sm text-gray-600 leading-relaxed">
+                            Internal channels direct excess water to the drip tray, preventing root rot and soil saturation.
+                        </p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="feature-item">
+<div class="feature-icon">
+<i class="fas fa-arrows-to-circle text-2xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800 mb-1">Structural Stability</h4>
+<p class="text-sm text-gray-600 leading-relaxed">
+                            Circular base with weighted bottom distribution lowers the center of gravity to prevent tipping.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Specifications -->
+<div class="flex flex-col h-full">
+<!-- Technical Drawing Card -->
+<div class="blueprint-container flex-1 p-8 flex flex-col items-center justify-center relative shadow-inner">
+<div class="absolute top-4 right-4 bg-white border border-gray-200 px-3 py-1 rounded text-xs font-bold text-gray-500 uppercase">
+<i class="fas fa-ruler-combined mr-1"></i> Schematic
+                    </div>
+<!-- Schematic Visualization -->
+<div class="relative mb-12">
+<!-- The Planter Box -->
+<div class="planter-shape flex items-center justify-center">
+<div class="w-full h-full opacity-10 bg-orange-500 absolute top-0 left-0"></div>
+<!-- Internal Texture Lines -->
+<div class="w-3/4 h-3/4 border border-gray-300 rounded-sm"></div>
+</div>
+<!-- Dimension Marker: Width -->
+<div class="absolute -bottom-8 left-0 w-full flex flex-col items-center">
+<div class="w-full border-t border-red-400 relative h-2">
+<div class="absolute -top-1 left-0 w-px h-2 bg-red-400"></div>
+<div class="absolute -top-1 right-0 w-px h-2 bg-red-400"></div>
+</div>
+<span class="dimension-text">126 mm</span>
+</div>
+<!-- Dimension Marker: Height -->
+<div class="absolute -right-10 top-0 h-full flex flex-row items-center">
+<div class="h-full border-l border-red-400 relative w-2 flex items-center">
+<div class="absolute top-0 -left-1 w-2 h-px bg-red-400"></div>
+<div class="absolute bottom-0 -left-1 w-2 h-px bg-red-400"></div>
+</div>
+<span class="dimension-text ml-2">100 mm</span>
+</div>
+</div>
+<!-- Versions Table -->
+<div class="w-full bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden mt-4">
+<div class="bg-gray-800 text-white px-4 py-2 text-sm font-bold flex justify-between items-center">
+<span><i class="fas fa-table mr-2"></i>Available Configurations</span>
+</div>
+<table class="w-full text-sm text-left">
+<thead class="bg-gray-50 text-gray-600 font-semibold border-b border-gray-200">
+<tr>
+<th class="px-4 py-2">Parameter</th>
+<th class="px-4 py-2">Version A</th>
+<th class="px-4 py-2">Version B</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr>
+<td class="px-4 py-2 font-medium text-gray-800">Diameter (X/Y)</td>
+<td class="px-4 py-2 text-gray-600">126 × 126 mm</td>
+<td class="px-4 py-2 text-gray-600">100 × 100 mm</td>
+</tr>
+<tr>
+<td class="px-4 py-2 font-medium text-gray-800">Height (Z)</td>
+<td class="px-4 py-2 text-gray-600">100 mm</td>
+<td class="px-4 py-2 text-gray-600">80 mm</td>
+</tr>
+<tr>
+<td class="px-4 py-2 font-medium text-gray-800">Volume Est.</td>
+<td class="px-4 py-2 text-gray-600">~1.2 Liters</td>
+<td class="px-4 py-2 text-gray-600">~0.6 Liters</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 w-full px-16 py-6 flex justify-between items-center border-t border-gray-100 bg-white">
+<p class="text-xs text-gray-400 font-medium">Department of Computer Science Engineering (MDM)</p>
+<div class="flex items-center space-x-2">
+<span class="text-orange-500 font-bold">08</span>
+<span class="text-gray-300">/</span>
+<span class="text-gray-400 text-sm">12</span>
+</div>
+</div>
+</div>
+</body>
+</html>

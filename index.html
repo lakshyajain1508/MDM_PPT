@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrift Planter - Slide Viewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ebe6df;
+      --panel: #fffaf2;
+      --ink: #1f2328;
+      --muted: #5f646c;
+      --accent: #d55c1f;
+      --accent-soft: #f3d6c4;
+      --stroke: #d8c9bb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, #f3d6c4 0%, transparent 30%),
+        radial-gradient(circle at 85% 80%, #d7e0d9 0%, transparent 35%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px;
+      overscroll-behavior: none;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(45, 33, 23, 0.08);
+    }
+
+    .title-wrap {
+      overflow: hidden;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .control {
+      border: 1px solid var(--stroke);
+      background: white;
+      color: var(--ink);
+      border-radius: 12px;
+      height: 42px;
+      padding: 0 14px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .control:hover {
+      border-color: var(--accent);
+    }
+
+    .control:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .control.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .viewer-wrap {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 250, 242, 0.7);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .slide-shell {
+      position: relative;
+      width: min(96vw, calc((100vh - 220px) * 16 / 9));
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:
+        0 22px 42px rgba(32, 23, 16, 0.18),
+        0 2px 0 rgba(255, 255, 255, 0.65) inset;
+      background: #fff;
+      transition: transform 180ms ease;
+    }
+
+    .slide-shell.enter {
+      animation: popIn 220ms ease;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: white;
+    }
+
+    .quick-jump {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .jump-btn {
+      border: 1px solid var(--stroke);
+      background: white;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 8px 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      transition: all 160ms ease;
+    }
+
+    .jump-btn:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .jump-btn.active {
+      color: white;
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 10px;
+      }
+
+      .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .slide-shell {
+        width: min(96vw, calc((100vh - 300px) * 16 / 9));
+      }
+
+      .quick-jump {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .toolbar,
+      .quick-jump {
+        display: none;
+      }
+
+      .viewer-wrap {
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      .slide-shell {
+        width: 100vw;
+        max-width: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="title-wrap">
+      <h1 class="title">Adrift Planter Presentation</h1>
+      <p class="subtitle">Full-size slides arranged in order. Use buttons or arrow keys for page-by-page view.</p>
+    </div>
+
+    <button class="control" id="prevBtn" type="button">Previous</button>
+
+    <select class="control" id="slideSelect" aria-label="Select slide"></select>
+
+    <button class="control primary" id="nextBtn" type="button">Next</button>
+
+    <button class="control" id="fullscreenBtn" type="button" aria-label="Toggle full screen">Full Screen</button>
+  </header>
+
+  <main class="viewer-wrap">
+    <section class="slide-shell enter" id="shell" aria-live="polite">
+      <iframe id="slideFrame" title="Presentation slide" scrolling="no"></iframe>
+    </section>
+  </main>
+
+  <nav class="quick-jump" id="jumpGrid" aria-label="Quick jump slides"></nav>
+
+  <script>
+    const slides = Array.from({ length: 12 }, (_, i) => ({
+      index: i,
+      number: i + 1,
+      path: `slides/slide${String(i + 1).padStart(2, "0")}.html`
+    }));
+
+    const frame = document.getElementById("slideFrame");
+    const select = document.getElementById("slideSelect");
+    const jumpGrid = document.getElementById("jumpGrid");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const shell = document.getElementById("shell");
+
+    let current = 0;
+
+    function buildControls() {
+      slides.forEach((slide) => {
+        const option = document.createElement("option");
+        option.value = String(slide.index);
+        option.textContent = `Slide ${String(slide.number).padStart(2, "0")} of 12`;
+        select.appendChild(option);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "jump-btn";
+        button.textContent = String(slide.number).padStart(2, "0");
+        button.dataset.index = String(slide.index);
+        button.addEventListener("click", () => {
+          render(slide.index);
+        });
+        jumpGrid.appendChild(button);
+      });
+    }
+
+    function render(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      frame.src = slides[current].path;
+      select.value = String(current);
+
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+
+      jumpGrid.querySelectorAll(".jump-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.index) === current);
+      });
+
+      shell.classList.remove("enter");
+      void shell.offsetWidth;
+      shell.classList.add("enter");
+    }
+
+    function fitSlideInFrame() {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+
+      const root = doc.documentElement;
+      const body = doc.body;
+      if (!root || !body) return;
+
+      let lockStyle = doc.getElementById("viewer-scroll-lock");
+      if (!lockStyle) {
+        lockStyle = doc.createElement("style");
+        lockStyle.id = "viewer-scroll-lock";
+        lockStyle.textContent = `
+          html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            overflow: hidden !important;
+          }
+          .slide-container {
+            overflow: hidden !important;
+            margin: 0 !important;
+          }
+          * {
+            scrollbar-width: none !important;
+          }
+          *::-webkit-scrollbar {
+            width: 0 !important;
+            height: 0 !important;
+            display: none !important;
+          }
+        `;
+        doc.head.appendChild(lockStyle);
+      }
+
+      root.style.margin = "0";
+      root.style.padding = "0";
+      root.style.width = "100%";
+      root.style.height = "100%";
+      root.style.overflow = "hidden";
+
+      body.style.margin = "0";
+      body.style.padding = "0";
+      body.style.width = "100%";
+      body.style.height = "100%";
+      body.style.overflow = "hidden";
+      body.style.position = "relative";
+      body.style.display = "flex";
+      body.style.alignItems = "center";
+      body.style.justifyContent = "center";
+
+      const slide = doc.querySelector(".slide-container");
+      if (!slide) return;
+
+      // Reset before measuring to avoid compounding transforms on resize/reload.
+      slide.style.transform = "none";
+      slide.style.left = "0";
+      slide.style.top = "0";
+      slide.style.position = "relative";
+
+      const slideWidth = slide.offsetWidth || 1280;
+      const slideHeight = slide.offsetHeight || 720;
+      const viewportWidth = frame.clientWidth;
+      const viewportHeight = frame.clientHeight;
+      if (!viewportWidth || !viewportHeight) return;
+
+      const scale = Math.min(viewportWidth / slideWidth, viewportHeight / slideHeight);
+
+      slide.style.position = "relative";
+      slide.style.width = `${slideWidth}px`;
+      slide.style.height = `${slideHeight}px`;
+      slide.style.transformOrigin = "center center";
+      slide.style.transform = `scale(${scale})`;
+    }
+
+    prevBtn.addEventListener("click", () => render(current - 1));
+    nextBtn.addEventListener("click", () => render(current + 1));
+    select.addEventListener("change", () => render(Number(select.value)));
+    frame.addEventListener("load", fitSlideInFrame);
+    window.addEventListener("resize", fitSlideInFrame);
+
+    function updateFullscreenLabel() {
+      fullscreenBtn.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
+    }
+
+    fullscreenBtn.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (_) {
+        // Ignore fullscreen API errors (browser restrictions, unsupported environments).
+      }
+      updateFullscreenLabel();
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      updateFullscreenLabel();
+      setTimeout(fitSlideInFrame, 30);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown") {
+        render(current + 1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        render(current - 1);
+      }
+      if (event.key === "Home") {
+        render(0);
+      }
+      if (event.key === "End") {
+        render(slides.length - 1);
+      }
+    });
+
+    buildControls();
+    render(0);
+    updateFullscreenLabel();
+  </script>
+</body>
+</html>

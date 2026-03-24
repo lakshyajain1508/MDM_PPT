@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Printing Strategy</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        .pattern-grid {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ea580c;
+            border-radius: 50%;
+        }
+        .filament-spool {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 8px solid #ddd;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .spool-orange { border-color: #ea580c; background-color: #fff7ed; }
+        .spool-black { border-color: #1f2937; background-color: #f3f4f6; }
+        
+        .plate-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #ea580c;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .plate-card:hover {
+            transform: translateX(5px);
+        }
+
+        .benefit-box {
+            background-color: #ecfdf5; /* Green-50 */
+            border: 1px solid #10b981; /* Green-500 */
+            color: #065f46; /* Green-800 */
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container shadow-2xl">
+<!-- Top Accent Bar -->
+<div class="w-full h-2 bg-orange-600"></div>
+<!-- Header -->
+<div class="px-16 pt-10 pb-4 relative z-10">
+<div class="flex items-center space-x-4 mb-2">
+<div class="h-1 w-12 bg-gray-400"></div>
+<p class="text-sm font-bold text-gray-500 tracking-widest uppercase">Fabrication Process</p>
+</div>
+<h1 class="text-5xl font-extrabold text-gray-900 tracking-tight">Printing Strategy</h1>
+<!-- Pattern -->
+<div class="pattern-grid">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+</div>
+<!-- Main Content: Split Layout -->
+<div class="flex-1 px-16 pb-12 flex relative z-10">
+<!-- Left Side: Dual Color Strategy & Benefits -->
+<div class="w-1/2 pr-8 flex flex-col space-y-8">
+<!-- Color Mapping Section -->
+<div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+<h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+<i class="fas fa-palette text-orange-500 mr-3"></i> Dual-Color Mapping
+                    </h3>
+<div class="flex justify-between items-center mb-4">
+<!-- Orange Spool -->
+<div class="flex flex-col items-center">
+<div class="filament-spool spool-orange mb-3">
+<i class="fas fa-wind text-2xl text-orange-600"></i>
+</div>
+<p class="font-bold text-gray-800">Orange PLA</p>
+<p class="text-xs text-gray-500 bg-white px-2 py-1 rounded shadow-sm border mt-1">Matte Finish</p>
+</div>
+<div class="flex-1 px-4 flex flex-col items-center">
+<i class="fas fa-arrow-right text-gray-300"></i>
+<p class="text-xs text-gray-400 my-1">Highlight</p>
+<div class="h-px w-full bg-gray-300"></div>
+<p class="text-xs text-gray-400 my-1">Base</p>
+<i class="fas fa-arrow-right text-gray-300"></i>
+</div>
+<!-- Black Spool -->
+<div class="flex flex-col items-center">
+<div class="filament-spool spool-black mb-3">
+<i class="fas fa-cube text-2xl text-gray-800"></i>
+</div>
+<p class="font-bold text-gray-800">Black PLA</p>
+<p class="text-xs text-gray-500 bg-white px-2 py-1 rounded shadow-sm border mt-1">Matte Finish</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="text-center p-2 bg-white rounded border border-orange-100">
+<p class="text-sm font-semibold text-gray-700">Drift Pattern</p>
+<p class="text-xs text-orange-600">Visual Emphasis</p>
+</div>
+<div class="text-center p-2 bg-white rounded border border-gray-200">
+<p class="text-sm font-semibold text-gray-700">Core Structure</p>
+<p class="text-xs text-gray-600">Structural Integrity</p>
+</div>
+</div>
+</div>
+<!-- Efficiency Benefit -->
+<div class="benefit-box p-5 rounded-xl flex items-start shadow-sm">
+<div class="bg-white p-3 rounded-full mr-4 shadow-sm text-green-600">
+<i class="fas fa-leaf text-xl"></i>
+</div>
+<div>
+<h3 class="font-bold text-lg mb-1">Eco-Friendly Fabrication</h3>
+<p class="text-sm opacity-90 leading-relaxed">
+<strong>No Support Structures Required:</strong> The organic overhangs are designed within the printer's angle limits (approx. 45°).
+                        </p>
+<ul class="mt-2 space-y-1 text-sm font-medium">
+<li class="flex items-center"><i class="fas fa-check mr-2"></i> Zero material waste from supports</li>
+<li class="flex items-center"><i class="fas fa-check mr-2"></i> Reduced print time</li>
+<li class="flex items-center"><i class="fas fa-check mr-2"></i> Cleaner surface finish (no scarring)</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Vertical Divider -->
+<div class="w-px bg-gray-200 mx-4"></div>
+<!-- Right Side: Multi-Plate Setup -->
+<div class="w-1/2 pl-8 flex flex-col justify-center">
+<h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+<i class="fas fa-layer-group text-orange-500 mr-3"></i> Multi-Plate Setup
+                </h3>
+<div class="space-y-6 relative">
+<!-- Vertical Line connecting plates -->
+<div class="absolute left-6 top-6 bottom-6 w-1 bg-gray-100 z-0"></div>
+<!-- Plate 1 -->
+<div class="relative z-10 flex items-center">
+<div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow mr-4 flex-shrink-0">
+                            01
+                        </div>
+<div class="plate-card flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-gray-800">Main Planter Body</h4>
+<p class="text-sm text-gray-500 mt-1">The primary vessel featuring the drift pattern.</p>
+</div>
+<i class="fas fa-seedling text-orange-200 text-3xl"></i>
+</div>
+<div class="mt-2 flex space-x-2">
+<span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">~8 hrs print time</span>
+<span class="text-xs bg-orange-50 text-orange-600 px-2 py-1 rounded">Dual Color</span>
+</div>
+</div>
+</div>
+<!-- Plate 2 -->
+<div class="relative z-10 flex items-center">
+<div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow mr-4 flex-shrink-0">
+                            02
+                        </div>
+<div class="plate-card flex-1 border-l-gray-600">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-gray-800">Drip Tray</h4>
+<p class="text-sm text-gray-500 mt-1">Base component to collect excess water.</p>
+</div>
+<i class="fas fa-tint text-blue-100 text-3xl"></i>
+</div>
+<div class="mt-2 flex space-x-2">
+<span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">~45 min print time</span>
+<span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Single Color (Black)</span>
+</div>
+</div>
+</div>
+<!-- Plate 3 -->
+<div class="relative z-10 flex items-center">
+<div class="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow mr-4 flex-shrink-0">
+                            03
+                        </div>
+<div class="plate-card flex-1 border-l-gray-400">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-gray-800">Wrap-Around Tray</h4>
+<p class="text-sm text-gray-500 mt-1">Decorative outer ring for stability.</p>
+</div>
+<i class="fas fa-circle-notch text-gray-200 text-3xl"></i>
+</div>
+<div class="mt-2 flex space-x-2">
+<span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">~1.5 hrs print time</span>
+<span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Single Color (Black)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 w-full px-16 py-6 flex justify-between items-center border-t border-gray-100 bg-white">
+<p class="text-xs text-gray-400 font-medium">Department of Computer Science Engineering (MDM)</p>
+<div class="flex items-center space-x-2">
+<span class="text-orange-500 font-bold">07</span>
+<span class="text-gray-300">/</span>
+<span class="text-gray-400 text-sm">12</span>
+</div>
+</div>
+</div>
+</body>
+</html>

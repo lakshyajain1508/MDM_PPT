@@ -1,0 +1,243 @@
+ <!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Future Scope</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Background Pattern */
+        .pattern-grid {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ea580c;
+            border-radius: 50%;
+        }
+        
+        /* Grid Layout */
+        .roadmap-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+            padding: 0 16px;
+        }
+
+        /* Card Styling */
+        .roadmap-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f3f4f6;
+            border-bottom-width: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Background Number */
+        .card-number {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 5rem;
+            font-weight: 800;
+            color: #f3f4f6;
+            z-index: 0;
+            font-family: 'Montserrat', sans-serif;
+            opacity: 0.6;
+            line-height: 1;
+        }
+
+        /* Icons */
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 1.25rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Color Variants */
+        .variant-tech .icon-circle { background-color: #eff6ff; color: #2563eb; }
+        .variant-tech.roadmap-card { border-bottom-color: #3b82f6; }
+        
+        .variant-eco .icon-circle { background-color: #ecfdf5; color: #059669; }
+        .variant-eco.roadmap-card { border-bottom-color: #10b981; }
+        
+        .variant-orange .icon-circle { background-color: #fff7ed; color: #ea580c; }
+        .variant-orange.roadmap-card { border-bottom-color: #f97316; }
+
+        .variant-purple .icon-circle { background-color: #f5f3ff; color: #7c3aed; }
+        .variant-purple.roadmap-card { border-bottom-color: #8b5cf6; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container shadow-2xl">
+<!-- Top Accent Bar -->
+<div class="w-full h-2 bg-orange-600"></div>
+<!-- Header -->
+<div class="px-16 pt-10 pb-4 relative z-10">
+<div class="flex items-center space-x-4 mb-2">
+<div class="h-1 w-12 bg-gray-400"></div>
+<p class="text-sm font-bold text-gray-500 tracking-widest uppercase">Project Roadmap</p>
+</div>
+<h1 class="text-5xl font-extrabold text-gray-900 tracking-tight">Future Scope</h1>
+<!-- Background Pattern -->
+<div class="pattern-grid">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 px-16 pb-12 flex flex-col relative z-10">
+<!-- Intro Text -->
+<div class="mb-8 max-w-4xl">
+<p class="text-gray-600 text-lg leading-relaxed">
+                The current Adrift Planter prototype serves as a foundation for advanced functional integration and sustainable manufacturing scaling.
+            </p>
+</div>
+<!-- Grid Layout -->
+<div class="flex-1 roadmap-container">
+<!-- Card 1: Self-Watering -->
+<div class="roadmap-card variant-tech">
+<div class="card-number">01</div>
+<div class="icon-circle">
+<i class="fas fa-tint"></i>
+</div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold text-gray-800 mb-2">Self-Watering System</h3>
+<p class="text-sm text-gray-600 leading-snug">
+                        Integration of a capillary wick reservoir base to automate plant hydration, reducing maintenance frequency for users.
+                    </p>
+</div>
+</div>
+<!-- Card 2: IoT Integration -->
+<div class="roadmap-card variant-tech">
+<div class="card-number">02</div>
+<div class="icon-circle">
+<i class="fas fa-wifi"></i>
+</div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold text-gray-800 mb-2">IoT Smart Planter</h3>
+<p class="text-sm text-gray-600 leading-snug">
+                        Embedding soil moisture sensors and ESP32 modules to send hydration alerts to a mobile app via Wi-Fi.
+                    </p>
+</div>
+</div>
+<!-- Card 3: Biodegradable Materials -->
+<div class="roadmap-card variant-eco">
+<div class="card-number">03</div>
+<div class="icon-circle">
+<i class="fas fa-recycle"></i>
+</div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold text-gray-800 mb-2">Eco-Materials</h3>
+<p class="text-sm text-gray-600 leading-snug">
+                        Transitioning from standard PLA to PHA or wood-infused filaments to enhance biodegradability and natural aesthetics.
+                    </p>
+</div>
+</div>
+<!-- Card 4: Parametric Customization -->
+<div class="roadmap-card variant-orange">
+<div class="card-number">04</div>
+<div class="icon-circle">
+<i class="fas fa-sliders-h"></i>
+</div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold text-gray-800 mb-2">Parametric Customization</h3>
+<p class="text-sm text-gray-600 leading-snug">
+                        Developing a web-based configurator allowing users to adjust height, diameter, and drift pattern intensity before printing.
+                    </p>
+</div>
+</div>
+<!-- Card 5: Mass Production -->
+<div class="roadmap-card variant-orange">
+<div class="card-number">05</div>
+<div class="icon-circle">
+<i class="fas fa-industry"></i>
+</div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold text-gray-800 mb-2">Print Farm Scaling</h3>
+<p class="text-sm text-gray-600 leading-snug">
+                        Optimizing G-code for continuous batch production on 3D print farms to lower unit cost and increase availability.
+                    </p>
+</div>
+</div>
+<!-- Card 6: AI Design -->
+<div class="roadmap-card variant-purple">
+<div class="card-number">06</div>
+<div class="icon-circle">
+<i class="fas fa-brain"></i>
+</div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold text-gray-800 mb-2">AI-Generated Surfaces</h3>
+<p class="text-sm text-gray-600 leading-snug">
+                        Utilizing generative AI algorithms to create unique, non-repeating surface textures for limited edition runs.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 w-full px-16 py-6 flex justify-between items-center border-t border-gray-100 bg-white">
+<p class="text-xs text-gray-400 font-medium">Department of Computer Science Engineering (MDM)</p>
+<div class="flex items-center space-x-2">
+<span class="text-orange-500 font-bold">11</span>
+<span class="text-gray-300">/</span>
+<span class="text-gray-400 text-sm">12</span>
+</div>
+</div>
+</div>
+</body>
+</html>

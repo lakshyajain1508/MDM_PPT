@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aim &amp; Objectives</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        .pattern-grid {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ea580c;
+            border-radius: 50%;
+        }
+        .aim-card {
+            background-color: #fff7ed; /* Orange-50 */
+            border-left: 8px solid #ea580c; /* Orange-600 */
+        }
+        .objective-item {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .objective-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-left-color: #ea580c;
+        }
+        .check-icon-bg {
+            background-color: #ea580c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container shadow-2xl">
+<!-- Top Accent Bar -->
+<div class="w-full h-2 bg-orange-600"></div>
+<!-- Header -->
+<div class="px-16 pt-10 pb-4 relative z-10">
+<div class="flex items-center space-x-4 mb-2">
+<div class="h-1 w-12 bg-gray-400"></div>
+<p class="text-sm font-bold text-gray-500 tracking-widest uppercase">Project Goals</p>
+</div>
+<h1 class="text-5xl font-extrabold text-gray-900 tracking-tight">Aim &amp; Objectives</h1>
+<!-- Pattern -->
+<div class="pattern-grid">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 px-16 pb-12 flex flex-col justify-center relative z-10">
+<div class="grid grid-cols-12 gap-12 h-full">
+<!-- Left Column: AIM -->
+<div class="col-span-4 flex flex-col justify-center">
+<div class="aim-card p-8 rounded-r-xl shadow-md h-auto flex flex-col justify-center items-center text-center relative overflow-hidden">
+<!-- Background Icon -->
+<i class="fas fa-bullseye absolute -bottom-10 -right-10 text-9xl text-orange-200 opacity-20"></i>
+<div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md mb-6 z-10">
+<i class="fas fa-bullseye text-4xl text-orange-600"></i>
+</div>
+<h2 class="text-2xl font-bold text-gray-800 mb-4 z-10 uppercase tracking-wide">Project Aim</h2>
+<div class="w-16 h-1 bg-orange-400 mb-6 z-10"></div>
+<p class="text-lg text-gray-700 font-medium leading-relaxed z-10">
+                            To design and fabricate a <span class="text-orange-600 font-bold">dual-color</span> 3D printed planter that seamlessly blends aesthetics with functionality.
+                        </p>
+</div>
+</div>
+<!-- Right Column: OBJECTIVES -->
+<div class="col-span-8 flex flex-col justify-center pl-8">
+<h3 class="text-xl font-bold text-gray-500 mb-6 flex items-center">
+<i class="fas fa-list-check mr-3"></i> Key Objectives
+                    </h3>
+<div class="space-y-4">
+<!-- Objective 1 -->
+<div class="objective-item bg-white p-4 rounded-lg shadow-sm border border-gray-100 border-l-4 border-l-gray-300 flex items-center">
+<div class="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-orange-500 mr-5">
+<i class="fas fa-file-code text-xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800">Analyze 3MF Design File</h4>
+<p class="text-sm text-gray-500">Examine model geometry and slice settings for optimal reproduction.</p>
+</div>
+</div>
+<!-- Objective 2 -->
+<div class="objective-item bg-white p-4 rounded-lg shadow-sm border border-gray-100 border-l-4 border-l-gray-300 flex items-center">
+<div class="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-orange-500 mr-5">
+<i class="fas fa-sliders text-xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800">Optimize Printing Parameters</h4>
+<p class="text-sm text-gray-500">Adjust layer height, infill, and speed to balance quality and time.</p>
+</div>
+</div>
+<!-- Objective 3 -->
+<div class="objective-item bg-white p-4 rounded-lg shadow-sm border border-gray-100 border-l-4 border-l-gray-300 flex items-center">
+<div class="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-orange-500 mr-5">
+<i class="fas fa-palette text-xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800">Achieve High-Quality Dual-Color Output</h4>
+<p class="text-sm text-gray-500">Ensure clean color separation and precise filament transitions.</p>
+</div>
+</div>
+<!-- Objective 4 -->
+<div class="objective-item bg-white p-4 rounded-lg shadow-sm border border-gray-100 border-l-4 border-l-gray-300 flex items-center">
+<div class="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-orange-500 mr-5">
+<i class="fas fa-recycle text-xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800">Minimize Material Usage &amp; Failures</h4>
+<p class="text-sm text-gray-500">Reduce waste by eliminating unnecessary supports and ensuring adhesion.</p>
+</div>
+</div>
+<!-- Objective 5 -->
+<div class="objective-item bg-white p-4 rounded-lg shadow-sm border border-gray-100 border-l-4 border-l-gray-300 flex items-center">
+<div class="flex-shrink-0 w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center text-orange-500 mr-5">
+<i class="fas fa-shield-alt text-xl"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-gray-800">Improve Strength &amp; Aesthetics</h4>
+<p class="text-sm text-gray-500">Create a durable structure with a premium surface finish.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-0 left-0 w-full px-16 py-6 flex justify-between items-center border-t border-gray-100 bg-white">
+<p class="text-xs text-gray-400 font-medium">Department of Computer Science Engineering (MDM)</p>
+<div class="flex items-center space-x-2">
+<span class="text-orange-500 font-bold">05</span>
+<span class="text-gray-300">/</span>
+<span class="text-gray-400 text-sm">12</span>
+</div>
+</div>
+</div>
+</body>
+</html>
