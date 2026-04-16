@@ -116,8 +116,9 @@
 
     .slide-shell {
       position: relative;
-      width: min(96vw, calc((100vh - 220px) * 16 / 9));
+      width: min(96vw, 1280px);
       max-width: 1280px;
+      max-height: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 16px;
       overflow: hidden;
@@ -194,7 +195,7 @@
       }
 
       .slide-shell {
-        width: min(96vw, calc((100vh - 300px) * 16 / 9));
+        width: min(96vw, 1280px);
       }
 
       .quick-jump {
@@ -267,6 +268,7 @@
     const nextBtn = document.getElementById("nextBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
     const shell = document.getElementById("shell");
+    const viewerWrap = document.querySelector(".viewer-wrap");
 
     let current = 0;
 
@@ -354,18 +356,15 @@
       body.style.height = "100%";
       body.style.overflow = "hidden";
       body.style.position = "relative";
-      body.style.display = "flex";
-      body.style.alignItems = "center";
-      body.style.justifyContent = "center";
 
       const slide = doc.querySelector(".slide-container");
       if (!slide) return;
 
       // Reset before measuring to avoid compounding transforms on resize/reload.
       slide.style.transform = "none";
-      slide.style.left = "0";
-      slide.style.top = "0";
-      slide.style.position = "relative";
+      slide.style.left = "50%";
+      slide.style.top = "50%";
+      slide.style.position = "absolute";
 
       const slideWidth = slide.offsetWidth || 1280;
       const slideHeight = slide.offsetHeight || 720;
@@ -375,18 +374,34 @@
 
       const scale = Math.min(viewportWidth / slideWidth, viewportHeight / slideHeight);
 
-      slide.style.position = "relative";
+      slide.style.position = "absolute";
       slide.style.width = `${slideWidth}px`;
       slide.style.height = `${slideHeight}px`;
       slide.style.transformOrigin = "center center";
-      slide.style.transform = `scale(${scale})`;
+      slide.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function fitShell() {
+      if (!viewerWrap) return;
+
+      const availableWidth = viewerWrap.clientWidth;
+      const availableHeight = viewerWrap.clientHeight;
+      if (!availableWidth || !availableHeight) return;
+
+      const widthFromHeight = (availableHeight * 16) / 9;
+      const targetWidth = Math.min(availableWidth, widthFromHeight, 1280);
+      const targetHeight = (targetWidth * 9) / 16;
+
+      shell.style.width = `${targetWidth}px`;
+      shell.style.height = `${targetHeight}px`;
+      fitSlideInFrame();
     }
 
     prevBtn.addEventListener("click", () => render(current - 1));
     nextBtn.addEventListener("click", () => render(current + 1));
     select.addEventListener("change", () => render(Number(select.value)));
     frame.addEventListener("load", fitSlideInFrame);
-    window.addEventListener("resize", fitSlideInFrame);
+    window.addEventListener("resize", fitShell);
 
     function updateFullscreenLabel() {
       fullscreenBtn.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
@@ -407,7 +422,7 @@
 
     document.addEventListener("fullscreenchange", () => {
       updateFullscreenLabel();
-      setTimeout(fitSlideInFrame, 30);
+      setTimeout(fitShell, 30);
     });
 
     document.addEventListener("keydown", (event) => {
@@ -426,6 +441,7 @@
     });
 
     buildControls();
+    fitShell();
     render(0);
     updateFullscreenLabel();
   </script>
