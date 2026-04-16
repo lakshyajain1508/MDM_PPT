@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrift Planter Presentation - PDF Export</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f1f3f5;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .status {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid #d8c9bb;
+      padding: 12px 18px;
+      color: #5f646c;
+      font-size: 14px;
+    }
+
+    .pdf-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      page-break-after: always;
+    }
+
+    .pdf-page:last-child {
+      page-break-after: auto;
+    }
+
+    .pdf-frame {
+      width: min(100%, 1280px);
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+
+      html,
+      body {
+        background: #fff;
+      }
+
+      .status {
+        display: none;
+      }
+
+      .pdf-page {
+        min-height: auto;
+        padding: 0;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .pdf-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .pdf-frame {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="status" id="exportStatus">Preparing PDF pages...</div>
+
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide01.html" title="Slide 01"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide02.html" title="Slide 02"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide03.html" title="Slide 03"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide04.html" title="Slide 04"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide05.html" title="Slide 05"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide06.html" title="Slide 06"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide07.html" title="Slide 07"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide08.html" title="Slide 08"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide09.html" title="Slide 09"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide10.html" title="Slide 10"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide11.html" title="Slide 11"></iframe></section>
+  <section class="pdf-page"><iframe class="pdf-frame" src="slides/slide12.html" title="Slide 12"></iframe></section>
+
+  <script>
+    const frames = Array.from(document.querySelectorAll(".pdf-frame"));
+    const status = document.getElementById("exportStatus");
+    let loaded = 0;
+    let printed = false;
+
+    function updateStatus() {
+      if (!status) return;
+      status.textContent = `Loading slides for PDF: ${loaded}/${frames.length}`;
+    }
+
+    function triggerPrint() {
+      if (printed) return;
+      printed = true;
+      if (status) {
+        status.textContent = "Ready. Print dialog will open now. Choose 'Save as PDF'.";
+      }
+      setTimeout(() => {
+        window.focus();
+        window.print();
+      }, 250);
+    }
+
+    function markLoaded() {
+      loaded += 1;
+      updateStatus();
+      if (loaded >= frames.length) {
+        triggerPrint();
+      }
+    }
+
+    if (!frames.length) {
+      triggerPrint();
+    } else {
+      frames.forEach((frame) => {
+        frame.addEventListener("load", markLoaded, { once: true });
+        frame.addEventListener("error", markLoaded, { once: true });
+      });
+      setTimeout(triggerPrint, 3000);
+    }
+  </script>
+</body>
+</html>

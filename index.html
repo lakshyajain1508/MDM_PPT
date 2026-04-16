@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <scriptwhen clicking on \full  src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
       --bg: #ebe6df;
@@ -46,7 +48,7 @@
 
     .toolbar {
       display: grid;
-      grid-template-columns: 1fr auto auto auto auto;
+      grid-template-columns: 1fr auto auto auto auto auto;
       gap: 10px;
       align-items: center;
       background: var(--panel);
@@ -112,6 +114,17 @@
       border-radius: 18px;
       padding: 18px;
       overflow: hidden;
+    }
+
+    .slide-shell:fullscreen {
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: #000;
     }
 
     .slide-shell {
@@ -244,6 +257,8 @@
     <button class="control primary" id="nextBtn" type="button">Next</button>
 
     <button class="control" id="fullscreenBtn" type="button" aria-label="Toggle full screen">Full Screen</button>
+
+    <button class="control" id="downloadPdfBtn" type="button" aria-label="Download presentation as PDF">Download PDF</button>
   </header>
 
   <main class="viewer-wrap">
@@ -267,6 +282,7 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
     const shell = document.getElementById("shell");
     const viewerWrap = document.querySelector(".viewer-wrap");
 
@@ -372,7 +388,10 @@
       const viewportHeight = frame.clientHeight;
       if (!viewportWidth || !viewportHeight) return;
 
-      const scale = Math.min(viewportWidth / slideWidth, viewportHeight / slideHeight);
+      const isShellFullscreen = document.fullscreenElement === shell;
+      const scale = isShellFullscreen
+        ? Math.max(viewportWidth / slideWidth, viewportHeight / slideHeight)
+        : Math.min(viewportWidth / slideWidth, viewportHeight / slideHeight);
 
       slide.style.position = "absolute";
       slide.style.width = `${slideWidth}px`;
@@ -382,7 +401,14 @@
     }
 
     function fitShell() {
-      if (!viewerWrap) return;
+      if (!viewerWrap || !shell) return;
+
+      if (document.fullscreenElement === shell) {
+        shell.style.width = "100vw";
+        shell.style.height = "100vh";
+        fitSlideInFrame();
+        return;
+      }
 
       const availableWidth = viewerWrap.clientWidth;
       const availableHeight = viewerWrap.clientHeight;
@@ -407,10 +433,171 @@
       fullscreenBtn.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
     }
 
+    function downloadPdf() {
+      if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+        alert("PDF tools could not load. Please check your internet connection and try again.");
+        return;
+      }
+
+      const originalLabel = downloadPdfBtn.textContent;
+      downloadPdfBtn.disabled = true;
+
+      const tempFrame = document.createElement("iframe");
+      tempFrame.setAttribute("aria-hidden", "true");
+      tempFrame.style.position = "fixed";
+      tempFrame.style.left = "-10000px";
+      tempFrame.style.top = "0";
+      tempFrame.style.width = "1280px";
+      tempFrame.style.height = "720px";
+      tempFrame.style.border = "0";
+      tempFrame.style.opacity = "0";
+      tempFrame.style.pointerEvents = "none";
+      document.body.appendChild(tempFrame);
+
+      const pdf = new window.jspdf.jsPDF({
+        orientation: "landscape",
+        unit: "px",
+        format: [1600, 900],
+        compress: true
+      });
+
+      const loadSlideInFrame = (src) =>
+        new Promise((resolve, reject) => {
+          const timeoutId = window.setTimeout(() => {
+            reject(new Error(`Timed out while loading ${src}`));
+          }, 10000);
+
+          const cleanup = () => {
+            window.clearTimeout(timeoutId);
+            tempFrame.removeEventListener("load", onLoad);
+            tempFrame.removeEventListener("error", onError);
+          };
+
+          const onLoad = () => {
+            cleanup();
+            resolve();
+          };
+
+          const onError = () => {
+            cleanup();
+            reject(new Error(`Failed to load ${src}`));
+          };
+
+          tempFrame.addEventListener("load", onLoad);
+          tempFrame.addEventListener("error", onError);
+          tempFrame.src = src;
+        });
+
+      const ensureSvgIcons = async (doc) => {
+        if (!doc) return;
+
+        const hasFontAwesomeIcons = doc.querySelector('i[class*="fa-"]');
+        if (!hasFontAwesomeIcons) return;
+
+        const win = doc.defaultView;
+        if (!win) return;
+
+        const waitForScript = (scriptEl) =>
+          new Promise((resolve, reject) => {
+            scriptEl.addEventListener("load", resolve, { once: true });
+            scriptEl.addEventListener("error", () => reject(new Error("Font Awesome SVG script failed to load.")), { once: true });
+          });
+
+        if (!win.FontAwesome || !win.FontAwesome.dom) {
+          let svgScript = doc.querySelector('script[data-fa-svg="true"]');
+          if (!svgScript) {
+            svgScript = doc.createElement("script");
+            svgScript.src = "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/js/all.min.js";
+            svgScript.defer = true;
+            svgScript.dataset.faSvg = "true";
+            doc.head.appendChild(svgScript);
+          }
+          await waitForScript(svgScript);
+        }
+
+        if (win.FontAwesome && win.FontAwesome.dom && win.FontAwesome.dom.i2svg) {
+          win.FontAwesome.dom.i2svg({ node: doc.body });
+        }
+      };
+
+      const renderAllSlides = async () => {
+        try {
+          for (let i = 0; i < slides.length; i += 1) {
+            const slide = slides[i];
+            downloadPdfBtn.textContent = `Preparing ${i + 1}/${slides.length}`;
+
+            await loadSlideInFrame(slide.path);
+
+            const doc = tempFrame.contentDocument;
+            if (!doc) {
+              throw new Error(`Slide ${slide.number} did not load properly.`);
+            }
+
+            const slideEl = doc.querySelector(".slide-container");
+            if (!slideEl) {
+              throw new Error(`Slide ${slide.number} is missing .slide-container.`);
+            }
+
+            if (doc.fonts && doc.fonts.ready) {
+              await doc.fonts.ready;
+              // Load Font Awesome faces explicitly before capture.
+              try {
+                await Promise.all([
+                  doc.fonts.load('900 20px "Font Awesome 6 Free"'),
+                  doc.fonts.load('400 20px "Font Awesome 6 Free"'),
+                  doc.fonts.load('400 20px "Font Awesome 6 Brands"')
+                ]);
+              } catch (_) {
+                // If font loading API fails, continue with SVG icon fallback.
+              }
+            }
+
+            await ensureSvgIcons(doc);
+            await new Promise((resolve) => window.setTimeout(resolve, 60));
+
+            const sourceWidth = slideEl.scrollWidth || 1280;
+            const sourceHeight = slideEl.scrollHeight || 720;
+
+            const canvas = await window.html2canvas(slideEl, {
+              backgroundColor: "#ffffff",
+              width: sourceWidth,
+              height: sourceHeight,
+              windowWidth: sourceWidth,
+              windowHeight: sourceHeight,
+              scale: 2,
+              foreignObjectRendering: true,
+              useCORS: true,
+              allowTaint: false,
+              scrollX: 0,
+              scrollY: 0
+            });
+
+            const imageData = canvas.toDataURL("image/jpeg", 0.98);
+
+            if (i > 0) {
+              pdf.addPage([1600, 900], "landscape");
+            }
+            pdf.addImage(imageData, "JPEG", 0, 0, 1600, 900, undefined, "FAST");
+          }
+
+          pdf.save("Adrift-Planter-16x9.pdf");
+        } catch (error) {
+          console.error(error);
+          alert("Could not create PDF. Please refresh and try again.");
+        } finally {
+          tempFrame.remove();
+          downloadPdfBtn.disabled = false;
+          downloadPdfBtn.textContent = originalLabel;
+        }
+      };
+
+      renderAllSlides();
+    }
+
     fullscreenBtn.addEventListener("click", async () => {
       try {
         if (!document.fullscreenElement) {
-          await document.documentElement.requestFullscreen();
+          await shell.requestFullscreen({ navigationUI: "hide" });
         } else {
           await document.exitFullscreen();
         }
@@ -420,12 +607,18 @@
       updateFullscreenLabel();
     });
 
+    downloadPdfBtn.addEventListener("click", downloadPdf);
+
     document.addEventListener("fullscreenchange", () => {
       updateFullscreenLabel();
       setTimeout(fitShell, 30);
     });
 
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.fullscreenElement) {
+        document.exitFullscreen();
+        return;
+      }
       if (event.key === "ArrowRight" || event.key === "PageDown") {
         render(current + 1);
       }
